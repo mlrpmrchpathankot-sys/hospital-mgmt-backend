@@ -23,14 +23,28 @@ if (process.env.NODE_ENV === 'development') {
   app.use(morgan('dev'));
 }
 
+// ✅ Health check route
+app.get('/health', (req, res) => {
+  res.json({
+    status: 'ok',
+    message: '🚀 Hospital Management API is LIVE on Render',
+    time: new Date().toISOString(),
+  });
+});
+
+// ✅ Root route (so the browser doesn't show "Cannot GET /")
+app.get('/', (req, res) => {
+  res.json({
+    status: 'ok',
+    message: '🚀 Hospital Management API is LIVE on Render',
+    time: new Date().toISOString(),
+  });
+});
+
 app.use('/api/auth', authRoutes);
 app.use('/api/doctors', doctorRoutes);
 app.use('/api/staff', staffRoutes);
 app.use('/api/attendance', attendanceRoutes);
-
-app.get('/health', (req, res) => {
-  res.json({ status: 'OK', timestamp: new Date() });
-});
 
 app.use(errorHandler);
 
